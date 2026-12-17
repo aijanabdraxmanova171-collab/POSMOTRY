@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080810">
+<title>POSMOTRY — Discover More</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080810;color:white;font-family:Arial,sans-serif}
+button,input{font:inherit}
+header{height:70px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#0d0d17;border-bottom:1px solid #29293a;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#9a65ff}
+nav{display:flex;gap:25px}
+nav a{color:#aaa;text-decoration:none;font-size:14px}
+.hero{padding:80px 8%;background:radial-gradient(ellipse at 80% 20%,#44207855,transparent 50%)}
+.tag{color:#b995ff;font-size:12px;letter-spacing:3px}
+h1{font-size:clamp(45px,8vw,82px);margin:24px 0;line-height:1.08}
+.gradient{background:linear-gradient(90deg,#985bff,#e3caff);background-clip:text;color:transparent}
+.hero p{color:#aaa;line-height:1.8;max-width:520px}
+.search{display:flex;max-width:600px;margin-top:30px;background:#181823;border:1px solid #414151;border-radius:13px;padding:6px}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;padding:13px}
+.search button{background:#925bfa;color:white;border:0;padding:12px 20px;border-radius:9px}
+main{padding:35px 7% 70px}
+.heading{margin:25px 0}
+.heading p{color:#999;margin-top:8px;font-size:13px}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:10px 0 20px}
+.cat{white-space:nowrap;background:#171722;color:#aaa;border:1px solid #333;padding:10px 17px;border-radius:25px}
+.cat.active{background:#925bfa;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#14141e;border:1px solid #292939;border-radius:16px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#925bfa}
+.cover{height:160px;display:grid;place-items:center;font-size:55px}
+.c1{background:linear-gradient(130deg,#3c2067,#9855dc)}
+.c2{background:linear-gradient(130deg,#153c54,#278b9e)}
+.c3{background:linear-gradient(130deg,#522735,#ad5967)}
+.c4{background:linear-gradient(130deg,#173d30,#55a17b)}
+.c5{background:linear-gradient(130deg,#27254f,#7770bf)}
+.c6{background:linear-gradient(130deg,#50351d,#c18b43)}
+.content{padding:17px}
+.category{font-size:11px;color:#b68aff;text-transform:uppercase;letter-spacing:1px}
+.content h3{font-size:18px;margin:12px 0}
+.content p{font-size:13px;color:#aaa;line-height:1.6;min-height:40px}
+.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:17px}
+.read{background:none;border:0;color:#c5aaff}
+.heart{background:#252532;color:white;border:0;border-radius:9px;padding:8px 12px}
+.heart.active{color:#ff638b}
+#status{color:#aaa;margin:12px 0 20px;font-size:14px}
+.empty{text-align:center;padding:45px;color:#aaa;display:none}
+footer{padding:30px 7%;border-top:1px solid #292939;color:#777;display:flex;justify-content:space-between}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modalbox{background:#171722;border:1px solid #51406d;border-radius:18px;padding:27px;width:100%;max-width:580px;max-height:85vh;overflow:auto}
+.modalbox h2{margin:20px 0}
+.modalbox p{color:#bbb;line-height:1.8;white-space:pre-line}
+.close{float:right;background:#292938;color:white;border:0;padding:9px 13px;border-radius:8px}
+@media(max-width:800px){
+header{padding:0 5%}
+nav{gap:12px}
+nav a{font-size:12px}
+main{padding:25px 5%}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cover{height:130px}
+.content{padding:13px}
+.content h3{font-size:16px}
+}
+@media(max-width:480px){
+header{height:62px}
+nav{gap:10px}
+nav a:nth-child(2),nav a:nth-child(3){display:none}
+.hero{padding:65px 6%}
+h1{font-size:48px}
+.grid{grid-template-columns:1fr}
+.cover{height:160px}
+footer{flex-direction:column;gap:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">POSMO<span>TRY.</span></div>
+<nav>
+<a href="#">Главная</a>
+<a href="#catalog">Каталог</a>
+<a href="#categories">Категории</a>
+<a href="#catalog" onclick="showFavorites()">Избранное ♡</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="tag">✦ YOUR WORLD OF DISCOVERY</div>
+<h1>Открой для себя<br><span class="gradient">новый мир.</span></h1>
+<p>Технологии, игры, космос, наука и интересные открытия. Всё самое интересное в одном месте.</p>
+
+<div class="search">
+<input id="search" type="search" placeholder="Например: космос, игры, технологии..." autocomplete="off">
+<button id="searchButton">Найти</button>
+</div>
+</section>
+
+<main>
+<section id="categories">
+<div class="heading">
+<h2>Исследуй мир</h2>
+<p>Выбирай интересную категорию.</p>
+</div>
+<div class="categories">
+<button class="cat active" data-cat="Все">Все</button>
+<button class="cat" data-cat="Технологии">Технологии</button>
+<button class="cat" data-cat="Наука">Наука</button>
+<button class="cat" data-cat="Игры">Игры</button>
+<button class="cat" data-cat="Космос">Космос</button>
+<button class="cat" data-cat="Интересное">Интересное</button>
+</div>
+</section>
+
+<section id="catalog">
+<div class="heading">
+<h2 id="title">Популярное</h2>
+<p>Материалы POSMOTRY</p>
+</div>
+<div id="status">Загружены материалы.</div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">Ничего не найдено. Попробуй другое слово.</div>
+</section>
+</main>
+
+<footer>
+<b>POSMOTRY.</b>
+<span>© 2026 POSMOTRY — Discover More</span>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<button class="close" id="close">✕ Закрыть</button>
+<div class="tag" id="modalCat"></div>
+<h2 id="modalTitle"></h2>
+<p id="modalText"></p>
+</div>
+</div>
+
+<script>
+"use strict";
+
+const articles=[
+{id:1,title:"Будущее искусственного интеллекта",cat:"Технологии",emoji:"🤖",cover:"c1",desc:"Как искусственный интеллект меняет наш мир.",text:"Искусственный интеллект помогает создавать изображения, переводить языки, анализировать информацию и решать сложные задачи.\n\nВ будущем он может стать ещё более полезным инструментом в образовании, науке и творчестве."},
+{id:2,title:"Тайны бесконечной Вселенной",cat:"Космос",emoji:"🌌",cover:"c5",desc:"Удивительные факты о далёких галактиках.",text:"Вселенная огромна. В ней находятся миллиарды галактик, звёзд и планет.\n\nАстрономы постоянно исследуют космос и открывают новые объекты."},
+{id:3,title:"Как создаются видеоигры",cat:"Игры",emoji:"🎮",cover:"c3",desc:"От первой идеи до игрового мира.",text:"Создание игры объединяет программирование, дизайн, музыку и сценарий.\n\nРазработчики создают прототип, тестируют механику, исправляют ошибки и выпускают игру."},
+{id:4,title:"Секреты человеческого мозга",cat:"Наука",emoji:"🧠",cover:"c4",desc:"Удивительные возможности человеческого мозга.",text:"Мозг управляет памятью, движением, вниманием и многими другими процессами.\n\nУчёные продолжают изучать его возможности."},
+{id:5,title:"Технологии будущего",cat:"Технологии",emoji:"🚀",cover:"c2",desc:"Изобретения, которые могут изменить жизнь.",text:"Робототехника, виртуальная реальность и новые способы хранения энергии открывают интересные возможности."},
+{id:6,title:"Необычные факты нашего мира",cat:"Интересное",emoji:"💎",cover:"c6",desc:"Мир намного удивительнее, чем кажется.",text:"На нашей планете существуют удивительные природные явления, необычные животные и загадочные места."},
+{id:7,title:"История интернета",cat:"Технологии",emoji:"🌐",cover:"c2",desc:"Как появилась глобальная сеть.",text:"Интернет развивался десятилетиями. Сегодня он помогает людям общаться, учиться и обмениваться информацией."},
+{id:8,title:"Планеты Солнечной системы",cat:"Космос",emoji:"🪐",cover:"c5",desc:"Путешествие по соседним мирам.",text:"Солнечная система состоит из Солнца, восьми планет и множества других космических объектов."},
+{id:9,title:"Наука о роботах",cat:"Наука",emoji:"🦾",cover:"c4",desc:"Как работают современные роботы.",text:"Роботы могут выполнять разные задачи. Их создают с помощью механики, электроники и программирования."},
+{id:10,title:"Киберспорт сегодня",cat:"Игры",emoji:"🏆",cover:"c3",desc:"Игры, команды и соревнования.",text:"Киберспорт объединяет игроков и зрителей со всего мира. Турниры проходят по разным компьютерным играм."},
+{id:11,title:"Загадки океана",cat:"Интересное",emoji:"🌊",cover:"c1",desc:"Что скрывается под водой?",text:"Мировой океан содержит множество неизученных мест и удивительных форм жизни."},
+{id:12,title:"Энергия будущего",cat:"Наука",emoji:"⚡",cover:"c6",desc:"Новые способы получения энергии.",text:"Солнечная, ветровая и другие возобновляемые источники энергии помогают искать более устойчивые решения."}
+];
+
+const search=document.getElementById("search");
+const grid=document.getElementById("grid");
+const status=document.getElementById("status");
+const empty=document.getElementById("empty");
+const title=document.getElementById("title");
+
+let category="Все";
+let favorites=JSON.parse(localStorage.getItem("posmotry_favorites")||"[]");
+let favoritesMode=false;
+
+function normalize(s){
+return String(s).toLocaleLowerCase("ru").trim();
+}
+
+function render(){
+const q=normalize(search.value);
+
+const result=articles.filter(a=>{
+const text=normalize(a.title+" "+a.desc+" "+a.cat+" "+a.text);
+return (category==="Все"||a.cat===category)&&
+(!favoritesMode||favorites.includes(a.id))&&
+(!q||text.includes(q));
+});
+
+title.textContent=favoritesMode?"Избранное":"Популярное";
+status.textContent="Найдено материалов: "+result.length;
+empty.style.display=result.length?"none":"block";
+
+grid.innerHTML="";
+
+result.forEach(a=>{
+const card=document.createElement("article");
+card.className="card";
+
+const cover=document.createElement("div");
+cover.className="cover "+a.cover;
+cover.textContent=a.emoji;
+
+const content=document.createElement("div");
+content.className="content";
+
+const cat=document.createElement("div");
+cat.className="category";
+cat.textContent=a.cat;
+
+const h=document.createElement("h3");
+h.textContent=a.title;
+
+const p=document.createElement("p");
+p.textContent=a.desc;
+
+const bottom=document.createElement("div");
+bottom.className="bottom";
+
+const read=document.createElement("button");
+read.className="read";
+read.textContent="Читать далее →";
+read.addEventListener("click",()=>openArticle(a));
+
+const heart=document.createElement("button");
+heart.className="heart"+(favorites.includes(a.id)?" active":"");
+heart.textContent=favorites.includes(a.id)?"♥":"♡";
+heart.addEventListener("click",()=>toggleFavorite(a.id));
+
+bottom.append(read,heart);
+content.append(cat,h,p,bottom);
+card.append(cover,content);
+grid.append(card);
+});
+}
+
+function setCategory(cat){
+category=cat;
+favoritesMode=false;
+document.querySelectorAll(".cat").forEach(b=>{
+b.classList.toggle("active",b.dataset.cat===cat);
+});
+render();
+}
+
+function toggleFavorite(id){
+favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+localStorage.setItem("posmotry_favorites",JSON.stringify(favorites));
+render();
+}
+
+function showFavorites(){
+favoritesMode=true;
+category="Все";
+search.value="";
+document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.dataset.cat==="Все"));
+render();
+document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+}
+
+function openArticle(a){
+document.getElementById("modalCat").textContent=a.cat;
+document.getElementById("modalTitle").textContent=a.title;
+document.getElementById("modalText").textContent=a.text;
+document.getElementById("modal").classList.add("show");
+}
+
+function closeModal(){
+document.getElementById("modal").classList.remove("show");
+}
+
+search.addEventListener("input",()=>{
+favoritesMode=false;
+render();
+});
+
+document.getElementById("searchButton").addEventListener("click",()=>{
+favoritesMode=false;
+render();
+document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+});
+
+document.querySelectorAll(".cat").forEach(button=>{
+button.addEventListener("click",()=>setCategory(button.dataset.cat));
+});
+
+document.getElementById("close").addEventListener("click",closeModal);
+
+document.getElementById("modal").addEventListener("click",e=>{
+if(e.target.id==="modal")closeModal();
+});
+
+render();
+</script>
+</body>
+</html>
